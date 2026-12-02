@@ -22,11 +22,16 @@ int main() {
     std::sort(entries.begin(), entries.end(), [](const auto& a, const auto& b){ return a.second > b.second; });
 
     int res = 1;
+    int res_low = 1;
+
+    int rev = entries.size();
     for (int i = 0; i < 3; ++i) {
         res *= entries[i].first;
+        res_low *= entries[rev - i - 1].first;
     }
    
-    std::cout << res << std::endl;
+    std::cout << "Part 1: " << res << std::endl;
+    std::cout << "Part 2: " << res_low << std::endl;
 
     return res;
 }
